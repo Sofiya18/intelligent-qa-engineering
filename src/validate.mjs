@@ -1,0 +1,1 @@
+export function validate(cases){if(!Array.isArray(cases))throw Error('Expected array');const ids=new Set();for(const c of cases){if(!c||!['id','scenario','expected'].every(k=>typeof c[k]==='string'&&c[k].trim())||ids.has(c.id))throw Error('Invalid case');ids.add(c.id);}return cases.length;}
