@@ -1,0 +1,1 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validate} from '../src/validate.mjs';test('valid case',()=>assert.equal(validate([{id:'1',scenario:'Login',expected:'Success'}]),1));test('invalid case',()=>assert.throws(()=>validate([{id:'1'}])));
