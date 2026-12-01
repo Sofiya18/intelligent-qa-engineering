@@ -11,4 +11,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pytest
-      - run: python -m pytest llm_eval -q
+      - run: python -m pytest llm_eval -q --junitxml=test-results.xml
+      - run: python -m llm_eval.report > evaluation-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation-evidence
+          path: |
+            test-results.xml
+            evaluation-report.json
